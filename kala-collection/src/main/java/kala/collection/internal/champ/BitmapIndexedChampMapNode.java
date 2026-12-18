@@ -522,12 +522,12 @@ public final class BitmapIndexedChampMapNode<K, V> extends ChampMapNode<K, V> {
         var dstHashes = removeElement(originalHashes, dataIx);
 
         return new BitmapIndexedChampMapNode<>(
-                dataMap = dataMap ^ bitpos,
-                nodeMap = nodeMap | bitpos,
-                content = dst,
-                originalHashes = dstHashes,
-                size = size - 1 + node.size(),
-                cachedJavaKeySetHashCode = cachedJavaKeySetHashCode - keyHash + node.cachedJavaKeySetHashCode()
+                dataMap ^ bitpos,
+                nodeMap | bitpos,
+                dst,
+                dstHashes,
+                size - 1 + node.size(),
+                cachedJavaKeySetHashCode - keyHash + node.cachedJavaKeySetHashCode()
         );
     }
 
@@ -552,12 +552,12 @@ public final class BitmapIndexedChampMapNode<K, V> extends ChampMapNode<K, V> {
         int hash = node.getHash(0);
         var dstHashes = insertElement(originalHashes, dataIxNew, hash);
         return new BitmapIndexedChampMapNode<>(
-                dataMap = dataMap | bitpos,
-                nodeMap = nodeMap ^ bitpos,
-                content = dst,
-                originalHashes = dstHashes,
-                size = size - oldNode.size() + 1,
-                cachedJavaKeySetHashCode = cachedJavaKeySetHashCode - oldNode.cachedJavaKeySetHashCode() + node.cachedJavaKeySetHashCode()
+                dataMap | bitpos,
+                nodeMap ^ bitpos,
+                dst,
+                dstHashes,
+                size - oldNode.size() + 1,
+                cachedJavaKeySetHashCode - oldNode.cachedJavaKeySetHashCode() + node.cachedJavaKeySetHashCode()
         );
     }
 
@@ -946,7 +946,7 @@ public final class BitmapIndexedChampMapNode<K, V> extends ChampMapNode<K, V> {
                                 bm.getValue(rightDataIdx),
                                 bm.getHash(rightDataIdx),
                                 improve(rightOriginalHash),
-                                shift = nextShift,
+                                nextShift,
                                 true
                         );
                     }
@@ -1036,12 +1036,12 @@ public final class BitmapIndexedChampMapNode<K, V> extends ChampMapNode<K, V> {
         }
 
         return anyChangesMadeSoFar ? new BitmapIndexedChampMapNode<K, V>(
-                dataMap = newDataMap,
-                nodeMap = newNodeMap,
-                content = newContent,
-                originalHashes = newOriginalHashes,
-                size = newSize,
-                cachedJavaKeySetHashCode = newCachedHashCode
+                newDataMap,
+                newNodeMap,
+                newContent,
+                newOriginalHashes,
+                newSize,
+                newCachedHashCode
         ) : bm;
     }
 
